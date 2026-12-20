@@ -9,6 +9,7 @@ import img_placeholder2 from '../assets/blog-placeholder-2.jpg';
 import img_placeholder3 from '../assets/blog-placeholder-3.jpg';
 import img_placeholder4 from '../assets/blog-placeholder-4.jpg';
 import img_placeholder5 from '../assets/blog-placeholder-5.jpg';
+import img_bloglar1 from '../assets/bloglar-gorsel1.jpeg';
 
 const images = {
   img_placeholder1,
@@ -16,6 +17,7 @@ const images = {
   img_placeholder3,
   img_placeholder4,
   img_placeholder5,
+  img_bloglar1,
 };
 ---
 
@@ -89,7 +91,6 @@ const images = {
 			<p>
 				Atölye çalışmalarımız kapsamında yaptığımız paylaşımları burada bulabilirsiniz. 
 			</p>
-			
 			<section>
 				<ul>
 					<li>
@@ -113,10 +114,22 @@ const images = {
 						</a>
 							<p>Tavsiye ettiğimiz kitap, söyleşi benzeri kaynaklar</p>
 					</li>
+					<li>
+						<a href="https://link.yya-hamburg.club/public/lists/l0i9ns9r0llsji76y6i93y6l" target="_blank">
+							<h4 class="title">Bloglar</h4><br>
+							<Image src={images.img_bloglar1} alt="Bloglar" />
+						</a>
+							<p>Katılımcılarımızın blogları ve kişisel web siteleri</p>
+					</li>
 				</ul>
 			</section>
-
-
+			<h4>&copy; Telif Hakları</h4>
+			<p>
+				YYA Hamburg tarafından paylaşılan içeriklerin telif hakları tümüyle yazarlarına aittir.
+				Yazılar, atölye katılımcılarından izin alınarak ve herhangi bir ticari 
+				amaç güdülmeden paylaşılmaktadır. İçeriklerin izinsiz kullanımı veya çoğaltılması yasaktır.
+			
+			</p>
 		</main>
 		<Footer />
 	</body>
