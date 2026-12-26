@@ -1,13 +1,15 @@
 ---
 import { SITE_TITLE } from '../consts';
+import logo from '../assets/yya-logo.png';
 import HeaderLink from './HeaderLink.astro';
 ---
 
 <header>
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
+		<h2><a href="/"><img src={logo.src} alt="" />{SITE_TITLE}</a></h2>
 		<div class="internal-links">
 			<HeaderLink href="/">Ana Sayfa</HeaderLink>
+			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/links">Bağlantılar</HeaderLink>
 			<HeaderLink href="/about">Hakkımızda</HeaderLink>
 		</div>
@@ -31,6 +33,17 @@ import HeaderLink from './HeaderLink.astro';
 	h2 a,
 	h2 a.active {
 		text-decoration: none;
+	}
+	h2 a {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+	}
+	h2 img {
+		width: 1.5em;
+		height: 1.5em;
+		object-fit: cover;
+		border-radius: 50%;
 	}
 	nav {
 		display: flex;

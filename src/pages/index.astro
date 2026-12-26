@@ -1,9 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Yorumlar from '../components/yorumlar.astro';
+import logo from '../assets/yya-logo.png';
+
+const latestPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
@@ -14,25 +22,63 @@ import Yorumlar from '../components/yorumlar.astro';
 	<body>
 		<Header />
 		<main>
-			<h1>👋 Merhaba</h1>
-			<p>
-				Hamburg Yaratıcı Yazı Atölyesi'nin websitesine hoşgeldiniz...
-			</p>
-			<p>
-				Buradan atölyemiz ile ilgili en güncel duyurulara ulaşabilir, katılımcılarımızın
-				atölye çalısmaları esnasında paylaştığı yazıları okuyabilir ya da önerdiğimiz 
-				kaynaklara göz atabilirsiniz.
-			</p>
-			<ul>
-				<li>📰 Güncel haber ve duyurular</li>
-				<li>✍️ Katılımcılarımızın paylaştığı yazılar</li>
-				<li>📖 Önerdiğimiz kaynaklar</li>
-				<li>✉️ İletişim ve toplantı takvimi</li>
-			</ul>
-			<p>
-				Atölyemize katılmak ya da daha fazla bilgi almak için bizimle <a href="mailto:yya.hamburg@gmail.com">yya.hamburg@gmail.com</a> adresinden iletişime geçebilirsiniz.
-			</p>
-			
+			<div class="intro">
+				<h1>Yaratıcı Yazı Atölyesi</h1>
+				<div class="intro-paragraph">
+					<img
+						class="intro-logo"
+						src={logo.src}
+						alt="Yaratıcı Yazı Atölyesi Hamburg logosu"
+						style="float: left"
+					/>
+					<p>
+						Her ay yeni bir tema etrafında bir araya geliyor, hep birlikte kalem oynatıyoruz.
+						Bazen ilhamı bir müzede ya da bir sergide, bazen de Hamburg sokaklarında bir
+						gezide buluyoruz. Bu atölyede uzun zamandır yazmak istediğimiz kelimelere vakit
+						ayıracağız. Anlık yazı alıştırmalarıyla kalemimizi serbest bırakacağız. Gelecek
+						ayın kıvılcımıyla, yepyeni bir konu ve bolca ilhamla evlerimize döneceğiz.
+					</p>
+				</div>
+				<p>
+					Buradan atölyemiz ile ilgili en güncel duyurulara ulaşabilir, katılımcılarımızın
+					atölye çalısmaları esnasında paylaştığı yazıları okuyabilir ya da önerdiğimiz
+					kaynaklara göz atabilirsiniz.
+				</p>
+				<ul>
+					<li>📰 Güncel haber ve duyurular</li>
+					<li>✍️ Katılımcılarımızın paylaştığı yazılar</li>
+					<li>📖 Önerdiğimiz kaynaklar</li>
+					<li>✉️ İletişim ve toplantı takvimi</li>
+				</ul>
+				<p>
+					Atölyemize katılmak ya da daha fazla bilgi almak için bizimle <a href="mailto:yya.hamburg@gmail.com">yya.hamburg@gmail.com</a> adresinden iletişime geçebilirsiniz.
+				</p>
+			</div>
+
+			<section class="latest-posts">
+				<div class="latest-posts-header">
+					<h2>Son Yazılar</h2>
+					<a href="/blog">Tüm yazılar</a>
+				</div>
+				<div class="post-grid">
+					{
+						latestPosts.map((post) => (
+							<article class="post-card">
+								<a href={`/blog/${post.id}/`}>
+									{post.data.heroImage && (
+										<Image width={480} height={240} src={post.data.heroImage} alt="" />
+									)}
+									<h3>{post.data.title}</h3>
+									<p class="post-date">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+								</a>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
 			<h2>Toplantı Takvimi</h2>
 			<iframe
 				src="https://luma.com/embed/calendar/cal-G5DDlwbPxz2fS1c/events?compact=true"
@@ -50,3 +96,81 @@ import Yorumlar from '../components/yorumlar.astro';
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.intro-paragraph {
+		display: flow-root;
+	}
+
+	.intro-logo {
+		width: clamp(7rem, 28vw, 10rem);
+		margin: 0 1.5rem 1rem 0;
+		border-radius: 0;
+	}
+
+	.latest-posts {
+		margin: 3rem 0;
+	}
+
+	.latest-posts-header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 1rem;
+	}
+
+	.latest-posts-header h2 {
+		margin: 0;
+		font-size: 1.6em;
+	}
+
+	.latest-posts-header a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.latest-posts-header a:hover {
+		color: var(--link-hover);
+	}
+
+	.post-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.post-card a {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.post-card img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-bottom: 0.5rem;
+		border-radius: 12px;
+	}
+
+	.post-card h3 {
+		margin: 0;
+		font-size: 1.1em;
+	}
+
+	.post-date {
+		margin: 0.25rem 0 0;
+		color: rgb(var(--gray));
+		font-size: 0.8em;
+	}
+
+	.post-card a:hover h3 {
+		color: var(--link-hover);
+	}
+
+	@media (max-width: 560px) {
+		.post-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
