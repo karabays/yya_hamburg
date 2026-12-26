@@ -3,7 +3,7 @@ title: 'Yeni Sezon Başlıyor!'
 description: 'Hamburg Yaratıcı Yazı Atolyesi yeni yılda çalışmalarına başlıyor. Çok yakında...'
 pubDate: 'Dec 26 2026'
 heroImage: '../../assets/yeni_sezon_2027_blog.png'
-draft: true
+draft: false
 ---
 
 Hamburg’da kelimelerin, hikayelerin ve ilhamın peşine düşüyoruz. Her ay yeni bir tema etrafında bir araya geliyor,
