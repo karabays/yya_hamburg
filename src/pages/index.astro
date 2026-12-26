@@ -57,8 +57,8 @@ const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 
 			<section class="latest-posts">
 				<div class="latest-posts-header">
-					<h2>Son Yazılar</h2>
-					<a href="/blog">Tüm yazılar</a>
+					<h2>Güncel haberler</h2>
+					<a href="/blog">Tüm blog yazıları</a>
 				</div>
 				{
 					latestPosts.length > 0 ? (
