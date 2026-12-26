@@ -9,7 +9,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Yorumlar from '../components/yorumlar.astro';
 import logo from '../assets/yya-logo.png';
 
-const latestPosts = (await getCollection('blog'))
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
 ---
@@ -60,23 +60,27 @@ const latestPosts = (await getCollection('blog'))
 					<h2>Son Yazılar</h2>
 					<a href="/blog">Tüm yazılar</a>
 				</div>
-				<div class="post-grid">
-					{
-						latestPosts.map((post) => (
-							<article class="post-card">
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={480} height={240} src={post.data.heroImage} alt="" />
-									)}
-									<h3>{post.data.title}</h3>
-									<p class="post-date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</article>
-						))
-					}
-				</div>
+				{
+					latestPosts.length > 0 ? (
+						<div class="post-grid">
+							{latestPosts.map((post) => (
+								<article class="post-card">
+									<a href={`/blog/${post.id}/`}>
+										{post.data.heroImage && (
+											<Image width={480} height={240} src={post.data.heroImage} alt="" />
+										)}
+										<h3>{post.data.title}</h3>
+										<p class="post-date">
+											<FormattedDate date={post.data.pubDate} />
+										</p>
+									</a>
+								</article>
+							))}
+						</div>
+					) : (
+						<p>Bu kısımda henüz birşey yok.</p>
+					)
+				}
 			</section>
 
 			<h2>Toplantı Takvimi</h2>
@@ -119,9 +123,13 @@ const latestPosts = (await getCollection('blog'))
 		margin-bottom: 1rem;
 	}
 
+	.latest-posts-header h2,
+	main > h2 {
+		font-size: 2rem;
+	}
+
 	.latest-posts-header h2 {
 		margin: 0;
-		font-size: 1.6em;
 	}
 
 	.latest-posts-header a {
